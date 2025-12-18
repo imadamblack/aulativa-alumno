@@ -1,21 +1,62 @@
 import Link from "next/link";
 import { getAllBooksMeta, BookMeta } from "../lib/books";
 
+// ✅ AJUSTA ESTA RUTA una sola vez según dónde estén tus imágenes dentro de public/assets
+const COVER_BASE = "/assets/images";
+// Ejemplos:
+// const COVER_BASE = "/assets/books";
+// const COVER_BASE = "/assets/img";
+// const COVER_BASE = "/assets/build/images";
+
 export default function Home({ books }: { books: BookMeta[] }) {
   return (
-    <main style={{ padding: 24 }}>
-      <h1>Libros</h1>
-      <ul>
-        {books.map((b) => (
-          <li key={b.slug}>
-            <Link href={`/books/${b.slug}`}>
-              {b.title ?? b.slug}
-            </Link>
-            {b.author ? ` — ${b.author}` : null}
-          </li>
-        ))}
-      </ul>
-    </main>
+    <div>
+      <header style={{ background: "#6a3b6d", color: "white", padding: "10px 16px" }}>
+        <strong style={{ letterSpacing: 0.5 }}>CAMPUS Alumno</strong>
+      </header>
+
+      <main style={{ padding: 24 }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))",
+            gap: 24,
+            alignItems: "start",
+          }}
+        >
+          {books.map((b) => (
+            <div
+              key={b.slug}
+              style={{
+                borderRadius: 12,
+                overflow: "hidden",
+                boxShadow: "0 6px 18px rgba(0,0,0,0.15)",
+                background: "white",
+              }}
+            >
+              <div
+                style={{
+                  height: 150,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundImage: b.img ? `url(${COVER_BASE}/${b.img})` : undefined,
+                  backgroundColor: b.img ? undefined : "#ddd",
+                }}
+              />
+
+              <div style={{ padding: 16 }}>
+                <div style={{ fontSize: 16, marginBottom: 12 }}>{b.title ?? b.slug}</div>
+                <div style={{ borderTop: "2px solid #6a3b6d", paddingTop: 12, marginBottom: 12 }}>
+                  {b.subtitle ?? ""}
+                </div>
+
+                <Link href={`/books/${b.slug}`}>Ver contenido</Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </main>
+    </div>
   );
 }
 
