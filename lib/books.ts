@@ -7,6 +7,8 @@ const booksDir = path.join(process.cwd(), "content", "books");
 export type BookMeta = {
   slug: string;
   title?: string;
+  subtitle?: string;
+  img?: string;
   author?: string;
   year?: number;
 };

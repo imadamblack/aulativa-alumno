@@ -11,8 +11,19 @@ const COVER_BASE = "/assets/images";
 export default function Home({ books }: { books: BookMeta[] }) {
   return (
     <div>
-      <header style={{ background: "#6a3b6d", color: "white", padding: "10px 16px" }}>
-        <strong style={{ letterSpacing: 0.5 }}>CAMPUS Alumno</strong>
+      <header style={{ background: "#6a3b6d" }}>
+        <div className="nav_desk">
+          <a href="/" className="logo" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 16px" }}>
+            <img
+              src="/assets/images/Logo-CampusAlumno.svg"
+              alt="Aulativa Alumnos"
+              style={{ height: 24, display: "block" }}
+            />
+            <h1 style={{ margin: 0, color: "white", fontSize: 20, fontWeight: 500 }}>
+              Alumno
+            </h1>
+          </a>
+        </div>
       </header>
 
       <main style={{ padding: 24 }}>

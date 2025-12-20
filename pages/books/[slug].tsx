@@ -28,15 +28,25 @@ export default function BookPage({ book }: any) {
                   {lesson.items &&
                     Object.entries(lesson.items).map(([itemKey, item]: any) => (
                       <li key={itemKey}>
-                        {item.type === "link" ? (
-                          <a href={item.link} target="_blank" rel="noreferrer">
-                            {item.description ?? item.link}
-                          </a>
-                        ) : item.type === "file" ? (
-                          <a href={item.link}>{item.description ?? item.link}</a>
-                        ) : (
-                          <span>{item.description ?? "Item"}</span>
-                        )}
+                        {(() => {
+                          const type = String(item?.type ?? "").trim().toLowerCase();
+                          const href = String(item?.link ?? "").trim();
+                          const text = item?.description ?? href ?? "Item";
+
+                          if (!href) return <span>{text}</span>;
+
+                          const isExternal = href.startsWith("http://") || href.startsWith("https://");
+
+                          return (
+                            <a
+                              href={href}
+                              target={isExternal ? "_blank" : undefined}
+                              rel={isExternal ? "noreferrer" : undefined}
+                            >
+                              {text}
+                            </a>
+                          );
+                        })()}
                       </li>
                     ))}
                 </ul>
