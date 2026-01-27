@@ -1,88 +1,107 @@
 import Link from "next/link";
-import Header from "../../components/Header";
+import { useState } from "react";
 import { getAllBooksMeta, getBookBySlug } from "../../lib/books";
 
 export default function BookPage({ book }: any) {
   const units = book?.meta?.units ?? {};
 
+  // Open Unit 1 by default
+  const [openUnits, setOpenUnits] = useState<Record<string, boolean>>({});
+
+  const toggleUnit = (unitId: string) => {
+    setOpenUnits((prev) => ({ ...prev, [unitId]: !prev[unitId] }));
+  };
+
   return (
     <>
-      {/* Top navigation (same as PHP) */}
-      <Header />
-      
-      {book?.meta?.img ? (
-        <div
-          style={{
-            height: 110,
-            borderRadius: 14,
-            margin: "18px auto 0",
-            maxWidth: 1200,
-            backgroundImage: `url(/assets/images/${book.meta.img})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-      ) : null}
+      {/* Top bar (PHP style) */}
+      <div className="nav_desk">
+        <a href="/" className="logo">
+          <img src="/assets/images/Logo-CampusAlumno.svg" alt="Aulativa Alumnos" />
+          <h1>Alumno</h1>
+        </a>
+      </div>
 
-      {/* Main content container */}
       <div className="doc_container">
-        <Link href="/">← Back</Link>
+        {/* Banner (only once) */}
+        {book?.meta?.img ? (
+          <div
+            className="book_banner"
+            style={{
+              backgroundImage: `url(/assets/images/${book.meta.img})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center 0%",
+            }}
+          >
+            <div className="book_banner_text">
+              <h2>{book.meta.title}</h2>
+              <p>{book.meta.subtitle}</p>
+            </div>
+          </div>
+        ) : null}
 
-        <h1>{book.meta.title}</h1>
-        <p>{book.meta.subtitle}</p>
+        {/* Back */}
+        <p>
+          <Link href="/">← Back</Link>
+        </p>
 
-        <hr />
-
+        {/* Units */}
         <div className="doc_content">
-          {Object.entries(units).map(([unitKey, unit]: any, index) => {
-            const unitId = `unit-${index + 1}`;
+          {Object.entries(units).map(([unitKey, unit]: any, unitIndex) => {
+            const unitId = `unit-${unitIndex + 1}`;
+            const isOpen = !!openUnits[unitId];
 
             return (
               <div key={unitKey}>
-                {/* Accordion button */}
                 <button
+                  type="button"
                   className="accordion_btn"
-                  onClick={() => {
-                    const el = document.getElementById(unitId);
-                    el?.classList.toggle("show");
-                  }}
+                  aria-expanded={isOpen ? "true" : "false"}
+                  onClick={() => toggleUnit(unitId)}
                 >
-                  <h3>{unit.title}</h3>
+                  <h3>{unit.title ?? `Unidad ${unitIndex + 1}`}</h3>
                 </button>
 
                 <hr />
 
-                {/* Accordion content */}
-                <div id={unitId} className="hidden">
+                <div className={`hidden${isOpen ? " show" : ""}`}>
                   {unit.lessons &&
-                    Object.entries(unit.lessons).map(
-                      ([lessonKey, lesson]: any, lessonIndex) => (
+                    Object.entries(unit.lessons).map(([lessonKey, lesson]: any) => {
+                      // bg_l-1, bg_l-2... based on lesson key l-1, l-2...
+                      const m = String(lessonKey).match(/\d+/);
+                      const bgClass = m ? `bg_l-${m[0]}` : "";
+
+                      return (
                         <div
                           key={lessonKey}
-                          className={`lesson_container bg_l-${lessonIndex + 1}`}
+                          className={`lesson_container ${bgClass}`.trim()}
                         >
-                          <h4>{lesson.title}</h4>
+                          <h4>{lesson.title ?? lessonKey}</h4>
 
                           {lesson.items &&
-                            Object.entries(lesson.items).map(
-                              ([itemKey, item]: any) => (
-                                <div key={itemKey}>
-                                  <p>{item.description}</p>
+                            Object.entries(lesson.items).map(([itemKey, item]: any) => {
+                              const desc = String(item?.description ?? "").trim();
+                              const href = String(item?.link ?? "").trim();
 
-                                  <a
-                                    className="button button_link"
-                                    href={item.link}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                  >
-                                    Enlace
-                                  </a>
+                              return (
+                                <div key={itemKey}>
+                                  {desc ? <p>{desc}</p> : null}
+                                  {href ? (
+                                    <a
+                                      className="button button_link"
+                                      href={href}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                    >
+                                      Enlace
+                                    </a>
+                                  ) : null}
                                 </div>
-                              )
-                            )}
+                              );
+                            })}
                         </div>
-                      )
-                    )}
+                      );
+                    })}
                 </div>
               </div>
             );
@@ -93,23 +112,15 @@ export default function BookPage({ book }: any) {
   );
 }
 
-/* Static generation */
-
 export async function getStaticPaths() {
   const books = getAllBooksMeta();
-
   return {
-    paths: books.map((b) => ({
-      params: { slug: b.slug },
-    })),
+    paths: books.map((b) => ({ params: { slug: b.slug } })),
     fallback: false,
   };
 }
 
 export async function getStaticProps({ params }: any) {
   const book = getBookBySlug(params.slug);
-
-  return {
-    props: { book },
-  };
+  return { props: { book } };
 }
