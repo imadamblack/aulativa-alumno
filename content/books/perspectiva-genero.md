@@ -2,6 +2,7 @@
 title: Perspectiva de género
 subtitle: Propedéutico
 extends: index
+active: false
 section: doc_content
 img: UPEG_VistaCurso.jpg
 units:

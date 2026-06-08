@@ -2,6 +2,7 @@
 title: Comprensión de la ciencia
 subtitle: Propedéutico
 extends: index
+active: false
 section: doc_content
 img: CC_VistaCurso.jpg
 units:

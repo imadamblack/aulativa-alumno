@@ -2,6 +2,7 @@
 title: Física 2
 subtitle: Termología y electromagnetismo
 extends: index
+active: false
 section: doc_content
 img: UFI2-1-0.jpg
 units:

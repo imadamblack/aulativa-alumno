@@ -2,6 +2,7 @@
 title: Lengua y Comunicación 2
 subtitle: Lengua y comunicación
 extends: index
+active: false
 section: doc_content
 img: TLYC-2.0.png
 units:

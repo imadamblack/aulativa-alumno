@@ -2,6 +2,7 @@
 title: Biología 1
 subtitle: Ciencias
 extends: index
+active: false
 section: doc_content
 img: UBI1-2.0.png
 units:

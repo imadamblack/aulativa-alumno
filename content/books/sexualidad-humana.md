@@ -2,6 +2,7 @@
 title: Sexualidad humana
 subtitle: Propedéutico
 extends: index
+active: false
 section: doc_content
 img: SH_VistaCurso.jpg
 units:

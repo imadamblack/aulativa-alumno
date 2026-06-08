@@ -2,6 +2,7 @@
 title: Leo y escribo 2
 subtitle: Lectura, escritura y expresión oral II
 extends: index
+active: false
 section: doc_content
 img: LEO2-BKG.jpg
 units:

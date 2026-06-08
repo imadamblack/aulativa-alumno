@@ -2,6 +2,7 @@
 title: Leo y escribo 1
 subtitle: Lectura, escritura y expresión oral I
 extends: index
+active: false
 section: doc_content
 img: LEO1-BKG.jpg
 units:

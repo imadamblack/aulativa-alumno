@@ -2,6 +2,7 @@
 title: Sexualidad y Género
 subtitle: Humanidades
 extends: index
+active: true
 section: doc_content
 img: USYG-1.0.png
 units:

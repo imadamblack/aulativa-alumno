@@ -2,6 +2,7 @@
 title: Lengua y Comunicación UDG
 subtitle: Lengua y comunicación
 extends: index
+active: true
 section: doc_content
 img: ULYC-2.0.png
 units:

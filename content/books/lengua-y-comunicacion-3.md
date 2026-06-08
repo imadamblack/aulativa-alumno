@@ -2,6 +2,7 @@
 title: Lengua y Comunicación 3
 subtitle: Lengua y comunicación
 extends: index
+active: false
 section: doc_content
 img: TLYC-3.0.png
 units:

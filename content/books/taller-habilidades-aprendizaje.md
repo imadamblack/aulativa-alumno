@@ -2,6 +2,7 @@
 title: Taller de habilidades para el aprendizaje
 subtitle: Propedéutico
 extends: index
+active: false
 section: doc_content
 img: THA_VistaCurso.jpg
 units:
