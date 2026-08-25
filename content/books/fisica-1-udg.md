@@ -2,7 +2,7 @@
 title: Física 1
 subtitle: Movimiento de los cuerpos
 extends: index
-active: false
+active: true
 section: doc_content
 img: UFIS-1-0.jpg
 units:
